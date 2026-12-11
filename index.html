@@ -991,7 +991,6 @@
         .mm-hero-path .mm-hero-path-go:hover { color:#fff; }
         /* The ladder (Sandy, 2026-12-11). Reuses the ICG plan-step cards from style.css. */
         .mm-ladder-steps { list-style:none; padding:0; grid-template-columns:repeat(4,1fr); gap:1.25rem; align-items:stretch; }
-        .mm-ladder-steps:not(:has(.mm-ladder-free)) { grid-template-columns:repeat(3,1fr); }
         .mm-ladder .plan-step { display:flex; flex-direction:column; align-items:flex-start; text-align:left; padding:2.25rem 1.6rem 2rem; }
         .mm-ladder .plan-step-title, .mm-ladder .plan-step-desc { text-align:left; }
         .mm-ladder .plan-step-desc { flex:1; }
@@ -999,16 +998,13 @@
         .mm-ladder-tag { position:absolute; top:-0.75rem; left:1.6rem; white-space:nowrap;
                          font-family:var(--font-heading); font-size:.66rem; letter-spacing:.12em; text-transform:uppercase;
                          padding:.3rem .75rem; border-radius:999px; background:var(--color-red); color:#fff; }
-        .mm-ladder-free { border-style:dashed; opacity:.82; }
-        .mm-ladder-tag--pending { background:#3a3a3a; color:#ddd; }
-        .mm-ladder-num--free { width:auto; padding:0 .9rem; border-radius:999px; background:transparent; border:1px solid var(--color-red); color:var(--color-red); font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; }
         .mm-ladder-more { margin-top:1rem; font-family:var(--font-heading); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--color-red); }
         .mm-ladder-more:hover { color:#fff; }
         @media (max-width:1000px) {
-            .mm-ladder-steps, .mm-ladder-steps:not(:has(.mm-ladder-free)) { grid-template-columns:1fr 1fr; row-gap:2rem; }
+            .mm-ladder-steps { grid-template-columns:1fr 1fr; row-gap:2rem; }
         }
         @media (max-width:600px) {
-            .mm-ladder-steps, .mm-ladder-steps:not(:has(.mm-ladder-free)) { grid-template-columns:1fr; }
+            .mm-ladder-steps { grid-template-columns:1fr; }
         }
     </style>
 </head>
@@ -1069,7 +1065,7 @@
                 <h1 class="partners-hero-title mm-hero-problem"><span class="mm-h1-line">Your people.</span> <span class="mm-h1-line">Your AI tools.</span> <span class="text-accent">One team.</span></h1>
                 <!-- What you buy, in one literal line (Sandy, 2026-10-03, after Meghraj's feedback: the page said what it does, not what it is) -->
                 <!-- The result in one line (Juan, 2026-11-17), then what you get today. The last line is the one that changes if the offer changes. -->
-                <p class="mm-hero-answer">One shared memory. People and AI tools collaborate. Context stays local.<!-- The ladder as one quiet line (Sandy, 2026-12-11). Inside the answer line on purpose: the hero brain avoids .mm-hero-answer, so this line is covered by that rule with no change to the brain's settings. --><span class="mm-hero-path"><a href="#mm-ladder">Training</a> <span class="mm-hero-path-sep" aria-hidden="true">&middot;</span> <a href="#mm-ladder">Builds</a> <span class="mm-hero-path-sep" aria-hidden="true">&middot;</span> <a href="#mm-ladder">The Production Brain</a> <a class="mm-hero-path-go" href="#mm-ladder">How to start &darr;</a></span></p>
+                <p class="mm-hero-answer">One shared memory. People and AI tools collaborate. Context stays local.<!-- The ladder as one quiet line (Sandy, 2026-12-11). Inside the answer line on purpose: the hero brain avoids .mm-hero-answer, so this line is covered by that rule with no change to the brain's settings. --><span class="mm-hero-path"><a href="#mm-ladder">Training</a> <span class="mm-hero-path-sep" aria-hidden="true">&middot;</span> <a href="#mm-ladder">Assessment</a> <span class="mm-hero-path-sep" aria-hidden="true">&middot;</span> <a href="#mm-ladder">Builds</a> <span class="mm-hero-path-sep" aria-hidden="true">&middot;</span> <a href="#mm-ladder">The Production Brain</a> <a class="mm-hero-path-go" href="#mm-ladder">How to start &darr;</a></span></p>
             </div>
           </div>
         </div>
@@ -1670,8 +1666,8 @@
     <!-- ═══════════════════════════════════════ -->
     <!-- PLACEHOLDER WORDS. Structure from Juan's 2026-12-08 email: the steps, with the Mac Studio as the last step.
          Final copy waits for Juan's three real calls, then goes through his voice skill and website-copy-audit.
-         The dashed "free look" card is a pending decision (show the free first step or not): delete the whole
-         <li class="mm-ladder-free"> to hide it. "Recommended start" is a recommendation, not a claim about clients. -->
+         Order and "no free" are Sandy's, 2026-12-11. "Recommended start" sits on the assessment and is a
+         recommendation, not a claim about clients. -->
     <section class="section plan mm-ladder" id="mm-ladder">
         <div class="container">
             <div class="section-header gsap-animate">
@@ -1679,12 +1675,6 @@
                 <h2 class="section-title">Start small.<br><span class="text-accent">Grow into the brain.</span></h2>
             </div>
             <ol class="plan-steps mm-ladder-steps">
-                <li class="plan-step mm-ladder-free">
-                    <span class="mm-ladder-tag mm-ladder-tag--pending">Decision pending</span>
-                    <span class="plan-step-num mm-ladder-num--free">Free</span>
-                    <h3 class="plan-step-title">A look at your workflow</h3>
-                    <p class="plan-step-desc">We find where your team loses the most hours.</p>
-                </li>
                 <li class="plan-step">
                     <span class="plan-step-num">01</span>
                     <h3 class="plan-step-title">Training</h3>
@@ -1693,11 +1683,16 @@
                 <li class="plan-step mm-ladder-pick">
                     <span class="mm-ladder-tag">Recommended start</span>
                     <span class="plan-step-num">02</span>
+                    <h3 class="plan-step-title">Assessment</h3>
+                    <p class="plan-step-desc">A look at your workflow. We find where your team loses the most hours.</p>
+                </li>
+                <li class="plan-step">
+                    <span class="plan-step-num">03</span>
                     <h3 class="plan-step-title">Builds</h3>
                     <p class="plan-step-desc">Agents and workflows for the work your team hates doing. One at a time.</p>
                 </li>
                 <li class="plan-step">
-                    <span class="plan-step-num">03</span>
+                    <span class="plan-step-num">04</span>
                     <h3 class="plan-step-title">The Production Brain</h3>
                     <p class="plan-step-desc">Your team's memory on a Mac Studio in your office, set up and maintained by us.</p>
                     <a href="#mm-how" class="mm-ladder-more">See what's inside &darr;</a>
@@ -1737,7 +1732,7 @@
         </div>
         <div class="container">
             <div class="section-header gsap-animate">
-                <span class="section-label">Step 03 &middot; The Production Brain</span>
+                <span class="section-label">Step 04 &middot; The Production Brain</span>
                 <h2 class="section-title">A Mac Studio in your office.<br><span class="text-accent">Personalized and maintained.</span></h2>
             </div>
             <!-- What you get, then the plan (Donald Miller: say plainly what they buy; the plan ends where the customer wins).
