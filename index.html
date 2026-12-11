@@ -1900,14 +1900,15 @@
         <div class="container">
             <div class="contact-grid">
                 <div class="contact-info gsap-animate">
-                    <span class="section-label mm-offer-badge">Set up for you</span>
-                    <h2 class="section-title">We come in and <span class="text-accent">set it up for you.</span></h2>
+                    <!-- PLACEHOLDER WORDS (Sandy, 2026-12-11): the ending now invites step 01 of the ladder instead of
+                         pitching only the Brain setup. The Mac price and maintenance stay in the Step 04 section and the FAQ.
+                         Final copy waits for Juan's three calls. -->
+                    <span class="section-label mm-offer-badge">Talk to us</span>
+                    <h2 class="section-title">Start with an <span class="text-accent">assessment.</span></h2>
                     <div class="mm-card mm-founding">
-                        <p><strong>You get:</strong> a customized AI system built around your business. We learn your processes, configure your AI Brain, integrate models, connect your tools, and automate workflows to save time and boost efficiency.</p>
-                        <p><strong>You cover:</strong> the Mac at Apple's price, no markup, a setup fee quoted for your team, and monthly maintenance.</p>
-                        <p class="mm-offer-close">Every setup is scoped and quoted after a first call.</p>
+                        <p>We look at how your team works, find where it loses the most hours, and tell you which step fits next: training, a build, or the full brain.</p>
+                        <p class="mm-offer-close">Every step is scoped and quoted after a first call.</p>
                     </div>
-                    <span class="section-label mm-sub-label">Talk to us</span>
                     <h3 class="mm-sub-title">Tell us about your team.</h3>
                     <p class="contact-text">We reply within a day to set up a call.</p>
                 </div>
@@ -1941,6 +1942,16 @@
                                     <option value="10+">More than 10</option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="mmStep">Where would you like to start?</label>
+                            <select id="mmStep" name="start_step">
+                                <option value="not-sure" selected>Not sure yet</option>
+                                <option value="assessment">01 Assessment</option>
+                                <option value="training">02 Training</option>
+                                <option value="builds">03 Builds</option>
+                                <option value="production-brain">04 The Production Brain</option>
+                            </select>
                         </div>
                         <div class="form-group">
                             <label for="mmTools">Which AI tools do you use?</label>
