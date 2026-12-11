@@ -973,6 +973,10 @@
             .nav .mm-nav-brand img { height:24px; } .nav .mm-nav-name { font-size:.64rem; } .nav .mm-nav-by { font-size:.52rem; }
             .nav .nav-cta-btn { padding:.5rem .65rem; font-size:.64rem; } }
         @media (max-width:360px) { .nav .mm-nav-by { display:none; } .nav .mm-nav-name { font-size:.6rem; } .nav .nav-cta-btn { padding:.45rem .5rem; font-size:.6rem; } }
+        /* "Strategy call" is wider than "Talk to us": on phones the button takes the small-phone size the site already
+           uses at 360px, so the brand name keeps clear of the ICG mark (Sandy, 2026-12-11). */
+        @media (max-width:430px) { .nav .nav-inner { gap:.6rem; } .nav .mm-nav-actions { gap:.35rem; }
+            .nav .nav-cta-btn { margin-left:0; padding:.45rem .5rem; font-size:.6rem; letter-spacing:0; } }
     </style>
     <style>
         /* The ladder as one quiet line in the hero (Sandy, 2026-12-11) */
@@ -1049,7 +1053,7 @@
                     </div>
                 </div>
             </div>
-            <div class="mm-nav-actions"><button class="nav-toggle" id="navToggle" type="button" aria-label="Open the section menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button><a href="#founding-offer" class="btn btn-primary nav-cta-btn"><span class="mm-cta-long">Talk to us</span><span class="mm-cta-short">Talk to us</span></a></div>
+            <div class="mm-nav-actions"><button class="nav-toggle" id="navToggle" type="button" aria-label="Open the section menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button><a href="#founding-offer" class="btn btn-primary nav-cta-btn"><span class="mm-cta-long">Schedule your strategy call</span><span class="mm-cta-short">Strategy call</span></a></div>
         </div>
     </nav>
 
@@ -1334,7 +1338,7 @@
                 <p class="mm-calc-stat"><span>77%</span> of knowledge workers say their AI needs to know their company's history and decisions.</p>
                 <p class="mm-calc-stat"><span>21%</span> say it does.</p>
             </div>
-            <div class="mm-cta-row"><a href="#founding-offer" class="btn btn-primary mm-apply">Talk to us</a></div>
+            <div class="mm-cta-row"><a href="#founding-offer" class="btn btn-primary mm-apply">Schedule your strategy call</a></div>
             <p class="mm-calc-note" id="mmCostNote">Source: <a href="https://www.atlassian.com/blog/ai-at-work/want-more-confidence-in-ai-give-it-more-context" target="_blank" rel="noopener">Atlassian Teamwork Lab</a>, 1,002 full-time US knowledge workers, July 28 to August 3, 2026.</p>
         </div>
     </section>
@@ -1526,7 +1530,7 @@
                 <!-- End card: shown when the video finishes. The video's last line is "click the button below this video", so the button comes to them. -->
                 <div class="mm-vsl-end">
                     <p class="mm-vsl-end-title">We set it up <span class="text-accent">for your team.</span></p>
-                    <a href="#founding-offer" class="btn btn-primary mm-vsl-end-apply" id="mmVslEndApply">Talk to us</a>
+                    <a href="#founding-offer" class="btn btn-primary mm-vsl-end-apply" id="mmVslEndApply">Schedule your strategy call</a>
                     <span class="mm-vsl-end-note">We reply within a day.</span>
                     <button type="button" class="mm-vsl-again" id="mmVslAgain">&#8635; Watch again</button>
                 </div>
@@ -1543,7 +1547,7 @@
                 <li><button type="button" class="mm-vsl-chap" data-t="254"><span>4:14</span>Locally</button></li>
             </ol>
             <div class="mm-cta-row mm-vsl-cta">
-                <a href="#founding-offer" class="btn btn-primary mm-apply" id="mmVslApply">Talk to us</a>
+                <a href="#founding-offer" class="btn btn-primary mm-apply" id="mmVslApply">Schedule your strategy call</a>
                 <span class="mm-vsl-note">We set it up for your team.</span>
             </div>
         </div>
@@ -1770,7 +1774,7 @@
                 </ol>
                 <p class="mm-plan-promise">Maintenance starts on day one. The maintenance subscription starts on day 91.</p>
                 <p class="mm-plan-promise">Not a fit after 90 days? We refund the build fee and cancel the subscription. You keep the Mac.</p>
-                <div class="mm-cta-row"><a href="#founding-offer" class="btn btn-primary mm-apply">Talk to us</a></div>
+                <div class="mm-cta-row"><a href="#founding-offer" class="btn btn-primary mm-apply">Schedule your strategy call</a></div>
             </div>
             <div class="section-header gsap-animate">
                 <h2 class="section-title">Your company's memory<br><span class="text-accent">belongs to your company.</span></h2>
@@ -1955,7 +1959,7 @@
                             <input type="text" id="mmTools" name="tools" placeholder="Claude Code, ChatGPT, Cursor...">
                         </div>
                         <div class="cf-turnstile" data-sitekey="0x4AAAAAADgzGd1p-2PHlr5a" data-theme="dark" data-size="flexible" style="margin-bottom:1rem;"></div>
-                        <button type="submit" class="btn btn-primary btn-full" id="partnerSubmitBtn">Talk to us</button>
+                        <button type="submit" class="btn btn-primary btn-full" id="partnerSubmitBtn">Schedule your strategy call</button>
                     </form>
                     <div class="form-success" id="partnerFormSuccess" style="display:none;">
                         <div class="form-success-icon">✓</div>
@@ -2055,8 +2059,8 @@
         var form = document.getElementById('partnersForm');
         var success = document.getElementById('partnerFormSuccess');
         var submitBtn = document.getElementById('partnerSubmitBtn');
-        /* one ask: Talk to us. The free build and the pricing toggle were removed 2026-11-20 (Sandy). */
-        function btnLabel() { return 'Talk to us'; }
+        /* one ask: Schedule your strategy call (was "Talk to us" until 2026-12-11). The free build and the pricing toggle were removed 2026-11-20 (Sandy). */
+        function btnLabel() { return 'Schedule your strategy call'; }
         if (form) {
             form.addEventListener('submit', function(e) {
                 e.preventDefault();
