@@ -975,6 +975,14 @@
         @media (max-width:360px) { .nav .mm-nav-by { display:none; } .nav .mm-nav-name { font-size:.6rem; } .nav .nav-cta-btn { padding:.45rem .5rem; font-size:.6rem; } }
     </style>
     <style>
+        /* The ladder as one quiet line in the hero (Sandy, 2026-12-11) */
+        .mm-hero-path { display:block; margin-top:.9rem; font-family:var(--font-heading); font-weight:500; font-size:.74rem;
+                        line-height:1.6; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.7); text-wrap:pretty; }
+        .mm-hero-path a { white-space:nowrap; color:inherit; text-decoration:none; border-bottom:1px solid transparent; transition:color .25s ease, border-color .25s ease; }
+        .mm-hero-path a:hover, .mm-hero-path a:focus-visible { color:#fff; border-bottom-color:var(--color-red); }
+        .mm-hero-path-sep { color:var(--color-red); margin:0 .55em; }
+        .mm-hero-path .mm-hero-path-go { color:var(--color-red); margin-left:1.2em; white-space:nowrap; }
+        .mm-hero-path .mm-hero-path-go:hover { color:#fff; }
         /* The ladder (Sandy, 2026-12-11). Reuses the ICG plan-step cards from style.css. */
         .mm-ladder-steps { list-style:none; padding:0; grid-template-columns:repeat(4,1fr); gap:1.25rem; align-items:stretch; }
         .mm-ladder-steps:not(:has(.mm-ladder-free)) { grid-template-columns:repeat(3,1fr); }
@@ -1055,7 +1063,7 @@
                 <h1 class="partners-hero-title mm-hero-problem"><span class="mm-h1-line">Your people.</span> <span class="mm-h1-line">Your AI tools.</span> <span class="text-accent">One team.</span></h1>
                 <!-- What you buy, in one literal line (Sandy, 2026-10-03, after Meghraj's feedback: the page said what it does, not what it is) -->
                 <!-- The result in one line (Juan, 2026-11-17), then what you get today. The last line is the one that changes if the offer changes. -->
-                <p class="mm-hero-answer">One shared memory. People and AI tools collaborate. Context stays local.</p>
+                <p class="mm-hero-answer">One shared memory. People and AI tools collaborate. Context stays local.<!-- The ladder as one quiet line (Sandy, 2026-12-11). Inside the answer line on purpose: the hero brain avoids .mm-hero-answer, so this line is covered by that rule with no change to the brain's settings. --><span class="mm-hero-path"><a href="#mm-ladder">Training</a><span class="mm-hero-path-sep" aria-hidden="true">&middot;</span><a href="#mm-ladder">Builds</a><span class="mm-hero-path-sep" aria-hidden="true">&middot;</span><a href="#mm-ladder">The Production Brain</a><a class="mm-hero-path-go" href="#mm-ladder">How to start &darr;</a></span></p>
             </div>
           </div>
         </div>
